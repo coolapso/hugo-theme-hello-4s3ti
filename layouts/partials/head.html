@@ -86,6 +86,9 @@
     type="application/json" title="{{ .Site.Title }}" />
 {{ end }}
 
+<!-- Mermaid diagrams (```mermaid code blocks) -->
+{{ partial "mermaid.html" . }}
+
 <!-- Custom head tags -->
 {{- if templates.Exists "partials/extra-head.html" -}}
     {{ partial "extra-head.html" . }}

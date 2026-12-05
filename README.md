@@ -176,6 +176,17 @@ By default the theme is using PrismJS to color your code syntax. All you need to
 ```
 </pre>
 
+### Diagrams
+
+A code block whose language is `mermaid` is drawn as a [Mermaid](https://mermaid.js.org) diagram. The script ships with the theme and is loaded only on pages that have one; diagrams follow the dark/light switch.
+
+<pre>
+``` mermaid
+flowchart LR
+    A --> B
+```
+</pre>
+
 ### Favicon
 
 Check the [docs](docs/favicons.md).

@@ -1,0 +1,26 @@
+{{- /* Mermaid diagrams: loaded only on pages that have a ```mermaid block. */ -}}
+{{- if and .IsPage (findRE "(?m)^```mermaid" .RawContent 1) }}
+<style>
+  pre.mermaid { background: transparent; border: 0; padding: 0; text-align: center; overflow-x: auto; }
+  pre.mermaid:not([data-processed]) { visibility: hidden; }
+</style>
+<script defer src="{{ "js/mermaid-11.4.1.min.js" | relURL }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var diagrams = document.querySelectorAll("pre.mermaid");
+    diagrams.forEach(function (el) { el.dataset.source = el.textContent; });
+    function draw() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light";
+      diagrams.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        el.textContent = el.dataset.source;
+      });
+      mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default" });
+      mermaid.run({ nodes: diagrams });
+    }
+    draw();
+    var toggle = document.querySelector(".theme-toggle");
+    if (toggle) toggle.addEventListener("click", function () { setTimeout(draw, 0); });
+  });
+</script>
+{{- end }}
